@@ -559,7 +559,7 @@ crafting.addShapeless("susy:wood_chips_to_wood_plup", metaitem('dustWood'), [
 
 // Wood pulp compacting
 mods.pyrotech.compacting_bin.remove("pyrotech:pile_wood_chips")
-mods.pyrotech.compacting_bin.add("pyrotech:pile_wood_chips", metaitem('dustWood'), item('pyrotech:pile_wood_chips'), 4)
+mods.pyrotech.compacting_bin.add("pyrotech:pile_wood_chips", metaitem('dustWood') * 4, item('pyrotech:pile_wood_chips'), 2)
 
 // Paper chad from wood pulp
 mods.pyrotech.soaking_pot.recipeBuilder()
@@ -580,7 +580,7 @@ crafting.addShapeless("susy:cutting_wheat", item('pyrotech:material', 2), [
 // Bone block compacting
 crafting.remove("minecraft:bone_block")
 mods.pyrotech.compacting_bin.remove("pyrotech:bone_block")
-mods.pyrotech.compacting_bin.add("pyrotech:bone_block_susy", item('minecraft:dye', 15), item('minecraft:bone_block'), 9)
+mods.pyrotech.compacting_bin.add("pyrotech:bone_block_susy", item('minecraft:dye', 15) * 9, item('minecraft:bone_block'), 2)
 
 crafting.replaceShaped("pyrotech:straw", item('pyrotech:material', 2) * 4, [
         [item('pyrotech:material', 13), item('pyrotech:material', 13), item('pyrotech:material', 13)],
@@ -1241,8 +1241,8 @@ def extra_smelting_recipes = [
         [[ore('gemMalachite') * 8], [metaitem('ingotCopper') * 16], 2,  150],
         [[metaitem('native_copper') * 8, ore('dustTinyLimestone')], [metaitem('ingotCopper') * 8, item('pyrotech:slag')], 1,  100],
         [[ore('oreNativeCopperDeposit'), ore('dustTinyLimestone')], [metaitem('ingotCopper') * 8, item('pyrotech:slag')], 1,  150],
-        [[metaitem('native_copper') * 6, ore('ingotTin') * 2], [metaitem('ingotBronze') * 8, item('pyrotech:slag')], 1,  350],
-        [[metaitem('native_copper') * 6, ore('dustTin') * 2], [metaitem('ingotBronze') * 8, item('pyrotech:slag')], 1,  300],
+        [[metaitem('native_copper') * 14, ore('ingotTin') * 1], [metaitem('ingotBronze') * 15, item('pyrotech:slag')], 1,  350],
+        [[metaitem('native_copper') * 14, ore('dustTin') * 1], [metaitem('ingotBronze') * 15, item('pyrotech:slag')], 1,  300],
         [[ore('ingotPigIron') * 8], [item('minecraft:iron_ingot') * 8, item('pyrotech:slag')], 1,  300]
 ]
 
@@ -1263,42 +1263,44 @@ def alloying_prefixes = [
         prefix_dust
 ]
 
-def alloy_add = {String outputAlloy, int outputAmount, int recipeDuration, ArrayList materialInputs ->
-        int recipeMultiplier = Math.ceil(8 / outputAmount)
-        def numUniqueInputs = materialInputs.size().intdiv(2)
-        def uniqueCombinations = ([alloying_prefixes] * numUniqueInputs).combinations()
-        reductants.forEach { reductant ->
-            uniqueCombinations.forEach { uniqueCombination ->
-                def builder = PRIMITIVE_SMELTER.recipeBuilder()
-                double fuel_duration_multiplier = 0
-                int fuelCount = 0
-                for (int i = 0; i < numUniqueInputs; i++) {
-                    int numInput = materialInputs[ 2 * i + 1 ] //this gets the amount of used metal for the recipe
-                    fuel_duration_multiplier += uniqueCombination[i].duration_multiplier * numInput
-                    fuelCount += numInput
-                    builder.inputs(ore(uniqueCombination[i].name + materialInputs[ 2 * i ]) * (numInput * recipeMultiplier))
-                }
-                builder.inputs(ore(reductant.name) * (fuelCount * recipeMultiplier))
-                        .outputs(metaitem("ingot" + outputAlloy) * (outputAmount * recipeMultiplier))
-                        .duration((int) (recipeDuration * fuel_duration_multiplier / fuelCount) * recipeMultiplier)
-                        .buildAndRegister()
-            }
-        }
+def restrictedPrefixes = [
+    "CobaltMatte": [prefix_ingot]
+]
 
+def alloy_add = {String outputAlloy, int outputAmount, int recipeDuration, ArrayList materialInputs ->
+    int recipeMultiplier = Math.ceil(8 / outputAmount)
+    def numUniqueInputs = materialInputs.size().intdiv(2)
+    def allowedPerInput = (0..<numUniqueInputs).collect { int i ->
+        restrictedPrefixes.get(materialInputs[2 * i], alloying_prefixes)
+    }
+    def uniqueCombinations = allowedPerInput.combinations()
+    reductants.forEach { reductant ->
+        uniqueCombinations.forEach { uniqueCombination ->
+            def builder = PRIMITIVE_SMELTER.recipeBuilder()
+            double fuel_duration_multiplier = 0
+            int fuelCount = 0
+            for (int i = 0; i < numUniqueInputs; i++) {
+                int numInput = materialInputs[ 2 * i + 1 ] //this gets the amount of used metal for the recipe
+                fuel_duration_multiplier += uniqueCombination[i].duration_multiplier * numInput
+                fuelCount += numInput
+                builder.inputs(ore(uniqueCombination[i].name + materialInputs[ 2 * i ]) * (numInput * recipeMultiplier))
+            }
+            builder.inputs(ore(reductant.name) * (fuelCount * recipeMultiplier))
+                .outputs(metaitem("ingot" + outputAlloy) * (outputAmount * recipeMultiplier))
+                .duration((int) (recipeDuration * fuel_duration_multiplier / fuelCount) * recipeMultiplier)
+                .buildAndRegister()
+        }
+    }
 }
 
 // Smelter alloying recipes
 alloying_recipes = [
         // Bronze
-        ["Bronze", 4, 200, ["Copper", 3, "Tin", 1]],
+        ["Bronze", 15, 200, ["Copper", 14, "Tin", 1]],
         // Brass
-        ["Brass", 4, 200, ["Copper", 3, "Zinc", 1]],
-        // SnFe
-        ["TinAlloy", 2, 100, ["Iron", 1, "Tin", 1]],
-        // Potin
-        ["Potin", 9, 450, ["Bronze", 8, "Lead", 1]],
+        ["Brass", 7, 200, ["Copper", 5, "Zinc", 2]],
         // Kovar
-        ["Kovar", 2, 100, ["Iron", 2, "Nickel", 1, "CobaltMatte", 1]]
+        ["Kovar", 18, 100, ["Iron", 10, "Nickel", 5, "CobaltMatte", 3]]
 ]
 
 alloying_recipes.forEach { recipe ->
@@ -1381,6 +1383,29 @@ ALLOY_SMELTER.recipeBuilder()
         .duration(100)
         .EUt(VA[LV])
         .buildAndRegister();
+
+// Brick series for deco
+COMPRESSOR.recipeBuilder()
+        .inputs(item('pyrotech:material', 16) * 4)
+        .outputs(item('pyrotech:masonry_brick_block'))
+        .duration(300)
+        .EUt(VA[ULV])
+        .buildAndRegister()
+
+EXTRACTOR.recipeBuilder()
+        .inputs(item('pyrotech:masonry_brick_block'))
+        .outputs(item('pyrotech:material', 16) * 4)
+        .duration(300)
+        .EUt(VA[ULV])
+        .buildAndRegister()
+
+CUTTER.recipeBuilder()
+    .inputs(ore('stone'))
+    .outputs(item('pyrotech:material', 16) * 4)
+    .circuitMeta(2)
+    .duration(50)
+    .EUt(VA[ULV])
+    .buildAndRegister();        
 
 // Recycling
 def recycleStoneItem = { IIngredient itemInput, int stoneAmount, int smallStoneAmount = 0 ->

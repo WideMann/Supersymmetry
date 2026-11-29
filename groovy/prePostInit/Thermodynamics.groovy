@@ -86,6 +86,11 @@ PolychlorinatedBiphenylCoolant.setDurationRadiator(40);
 PolychlorinatedBiphenylCoolant.setAmountToUse(1000);
 PolychlorinatedBiphenylCoolant.setTimeFactor(2);
 
+def FC75Coolant = new Coolant("fc_75", "warm_fc_75");
+FC75Coolant.setDurationRadiator(30);
+FC75Coolant.setAmountToUse(1000);
+FC75Coolant.setTimeFactor(1);
+
 def Coolants = [
         WaterCoolant,
         ChilledWaterCoolant,
@@ -94,7 +99,8 @@ def Coolants = [
         LubricantCoolant,
         SodiumPotassiumCoolant,
         EthyleneGlycolCoolant,
-        PolychlorinatedBiphenylCoolant
+        PolychlorinatedBiphenylCoolant,
+        FC75Coolant
 ];
 
 def CryoHydrogen = new CryoGas('hydrogen', 'hot_hp_hydrogen', 'hp_hydrogen', 'cold_hp_hydrogen', 'liquid_hydrogen');
@@ -194,12 +200,12 @@ CryoNaturalGas.setDurationRadiator(200);
 CryoNaturalGas.setTemperature(80);
 
 def CryoPetroleumGas = new CryoGas('fuel_gas', 'hot_hp_fuel_gas', 'hp_fuel_gas', 'cold_hp_fuel_gas', 'lpg');
-CryoNaturalGas.setEUt(60);
-CryoNaturalGas.setDuration(100);
-CryoNaturalGas.setPowerHX(100);
-CryoNaturalGas.setDurationHX(5);
-CryoNaturalGas.setDurationRadiator(200);
-CryoNaturalGas.setTemperature(80);
+CryoPetroleumGas.setEUt(60);
+CryoPetroleumGas.setDuration(100);
+CryoPetroleumGas.setPowerHX(100);
+CryoPetroleumGas.setDurationHX(5);
+CryoPetroleumGas.setDurationRadiator(200);
+CryoPetroleumGas.setTemperature(80);
 
 def CryoMethane = new CryoGas('methane', 'hot_hp_methane', 'hp_methane', 'cold_hp_methane', 'liquid_methane');
 CryoMethane.setEUt(60);
@@ -275,6 +281,13 @@ ChlorodifluoromethaneRefrigerant.setDurationRadiator(2);
 ChlorodifluoromethaneRefrigerant.setAmountToUse(1000);
 ChlorodifluoromethaneRefrigerant.setTimeFactor(2);
 
+def TetrafluoroethaneRefrigerant = new Refrigerant("tetrafluoroethane", 'hot_compressed_tetrafluoroethane', 'compressed_tetrafluoroethane', 'cold_tetrafluoroethane');
+TetrafluoroethaneRefrigerant.setPowerToCompress(180);
+TetrafluoroethaneRefrigerant.setDurationToCompress(4);
+TetrafluoroethaneRefrigerant.setDurationRadiator(2);
+TetrafluoroethaneRefrigerant.setAmountToUse(1000);
+TetrafluoroethaneRefrigerant.setTimeFactor(1);
+
 def Refrigerants = [
         AmmoniaRefrigerant,
         PropaneRefrigerant,
@@ -282,7 +295,8 @@ def Refrigerants = [
         TrichlorofluoromethaneRefrigerant,
         DichlorodifluoromethaneRefrigerant,
         ChlorotrifluoromethaneRefrigerant,
-        ChlorodifluoromethaneRefrigerant
+        ChlorodifluoromethaneRefrigerant,
+        TetrafluoroethaneRefrigerant
 ];
 
 def CarbonDioxideSupercritical = new SupercriticalFluid("compressed_carbon_dioxide", "supercritical_carbon_dioxide");
@@ -816,7 +830,7 @@ CONDENSER.recipeBuilder()
 // PWR pressurizer & steam generator
 
 FLUID_COMPRESSOR.recipeBuilder()
-        .notConsumable(ore('springNichrome'))
+        .notConsumable(ore('springEarly'))
         .fluidInputs(liquid('deionized_water') * 1536)
         .fluidOutputs(liquid('pressurized_water') * 1536)
         .duration(1)
@@ -903,3 +917,11 @@ FLUID_HEATER.recipeBuilder()
         .duration(20)
         .EUt(VA[LV])
         .buildAndRegister();
+
+// Induction hot coolant water
+
+RADIATOR.recipeBuilder()
+    .fluidInputs(liquid('hot_softened_water') * 100)
+    .fluidOutputs(liquid('water') * 100)
+    .duration(100)
+    .buildAndRegister();

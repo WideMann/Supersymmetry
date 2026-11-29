@@ -1,13 +1,13 @@
 name = "SusyCore"
-filename = "supersymmetry-v0.1.104.jar"
+filename = "Susy-Core-0.2.9.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "d580676566b2b2b0bf4235d6106e909326a44cc7"
+hash = "d1718124421d22c0fb2aec086e75255ad727757a"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 8100588
+file-id = 9805086
 project-id = 846224

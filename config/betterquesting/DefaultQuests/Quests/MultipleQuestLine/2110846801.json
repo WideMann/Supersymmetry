@@ -1,23 +1,53 @@
 {
+  "preRequisiteTypes:7": [
+    0,
+    0,
+    0,
+    1,
+    0
+  ],
   "preRequisites:11": [
-    410,
-    243,
     1520504426,
-    1997511526
+    538,
+    552,
+    745182757,
+    243
   ],
   "properties:10": {
     "betterquesting:10": {
       "desc:8": "susy.quest.db.2110846801.desc",
-      "frame:8": "GATE",
       "icon:10": {
         "Damage:2": 17011,
         "id:8": "gregtech:machine"
       },
-      "name:8": "susy.quest.db.2110846801.title",
-      "questlogic:8": "OR"
+      "name:8": "susy.quest.db.2110846801.title"
     }
   },
   "questID:3": 2110846801,
+  "rewards:9": {
+    "0:10": {
+      "rewardID:8": "bq_standard:item",
+      "rewards:9": {
+        "0:10": {
+          "Count:3": 1,
+          "id:8": "simple_trophies:trophy",
+          "tag:10": {
+            "TrophyColorBlue:3": 0,
+            "TrophyColorGreen:3": 235,
+            "TrophyColorRed:3": 100,
+            "TrophyItem:10": {
+              "Count:3": 1,
+              "Damage:2": 17011,
+              "id:8": "gregtech:machine"
+            },
+            "TrophyName:8": "They're Already Dead; Let Them Rest",
+            "TrophyShowsTooltip:1": 1,
+            "TrophyVariant:8": "classic"
+          }
+        }
+      }
+    }
+  },
   "tasks:9": {
     "0:10": {
       "requiredItems:9": {

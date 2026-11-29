@@ -33,6 +33,10 @@ def beneath_ores = [
     item('susy:susy_stone_smooth', 6), //Slate
     item('susy:susy_stone_cobble', 6) //Slate Cobblestone
 ]
+def neather_ores = [
+    item('minecraft:soul_sand'), //Mineral Rich Sand
+
+]
 
 //overworld rocks:
 for (entry in overworld_ores) {
@@ -56,11 +60,19 @@ QUARRY.recipeBuilder()
 
 QUARRY.recipeBuilder()
     .notConsumable(ore('dustMica'))
-    .chancedOutput(metaitem('dustMica'), 1000, 500)
+    .outputs(metaitem('dustMica'))
     .dimension(Globals.dimensions["Beneath"])
-    .duration(240)
+    .duration(60)
     .EUt(VA[MV])
     .buildAndRegister();
+
+QUARRY.recipeBuilder()
+        .notConsumable(ore('dustKyanite'))
+        .outputs(metaitem('dustKyanite'))
+        .dimension(Globals.dimensions["Beneath"])
+        .duration(60)
+        .EUt(VA[MV])
+        .buildAndRegister();
 
 QUARRY.recipeBuilder()
     .circuitMeta(1)
@@ -116,5 +128,57 @@ QUARRY.recipeBuilder()
     .chancedOutput(item('susy:susy_stone_cobble', 6), 3333, 500)
     .dimension(Globals.dimensions["Beneath"])
     .duration(100)
+    .EUt(VA[MV])
+    .buildAndRegister();
+
+//nether rocks
+QUARRY.recipeBuilder()
+    .notConsumable(item('minecraft:soul_sand'))
+    .outputs(item('minecraft:soul_sand'))
+    .dimension(Globals.dimensions["Nether"])
+    .duration(20)
+    .EUt(VA[LV])
+    .buildAndRegister();
+
+// Anorthosite
+QUARRY.recipeBuilder()
+    .notConsumable(item('susy:susy_stone_cobble', 11))
+    .outputs(item('susy:susy_stone_cobble', 11))
+    .biomes("susy:lunar_highlands")
+    .duration(100)
+    .EUt(VA[MV])
+    .buildAndRegister();
+
+QUARRY.recipeBuilder()
+    .notConsumable(item('susy:susy_stone_smooth', 11))
+    .outputs(item('susy:susy_stone_smooth', 11))
+    .biomes("susy:lunar_highlands")
+    .duration(100)
+    .EUt(VA[MV])
+    .buildAndRegister();
+
+// Leucobasalt
+QUARRY.recipeBuilder()
+    .notConsumable(item('susy:susy_stone_cobble', 12))
+    .outputs(item('susy:susy_stone_cobble', 12))
+    .biomes("susy:lunar_maria")
+    .duration(100)
+    .EUt(VA[MV])
+    .buildAndRegister();
+
+QUARRY.recipeBuilder()
+    .notConsumable(item('susy:susy_stone_smooth', 12))
+    .outputs(item('susy:susy_stone_smooth', 12))
+    .biomes("susy:lunar_maria")
+    .duration(100)
+    .EUt(VA[MV])
+    .buildAndRegister();
+
+// KREEP
+QUARRY.recipeBuilder()
+    .notConsumable(item('susy:resource_block_1', 3))
+    .outputs(item('susy:resource_block_1', 3))
+    .biomes("susy:lunar_kreep_terrane")
+    .duration(200)
     .EUt(VA[MV])
     .buildAndRegister();

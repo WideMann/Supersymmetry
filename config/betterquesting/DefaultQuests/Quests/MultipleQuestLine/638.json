@@ -1,11 +1,15 @@
 {
+  "preRequisiteTypes:7": [
+    0,
+    1
+  ],
   "preRequisites:11": [
-    121
+    1176214905,
+    1710915938
   ],
   "properties:10": {
     "betterquesting:10": {
       "desc:8": "susy.quest.db.638.desc",
-      "frame:8": "GATE",
       "icon:10": {
         "Damage:2": 2,
         "id:8": "gregtech:gt_armor",
@@ -16,7 +20,6 @@
           }
         }
       },
-      "ismain:1": 1,
       "name:8": "susy.quest.db.638.title"
     }
   },
